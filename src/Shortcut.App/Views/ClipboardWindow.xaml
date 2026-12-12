@@ -1,0 +1,211 @@
+<Window x:Class="Shortcut.App.Views.ClipboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Shortcut.App.Controls"
+        Title="{DynamicResource Loc_Clipboard_WindowTitle}"
+        Icon="pack://application:,,,/Assets/Shortcut.ico"
+        Width="560"
+        Height="600"
+        MinWidth="460"
+        MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True"
+        PreviewKeyDown="OnPreviewKeyDown">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="130" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Loc_Settings_Nav_Clipboard}"
+                           FontFamily="{StaticResource DisplayFont}"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="{Binding StatusText}"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{StaticResource FluentButtonStyle}"
+                        Command="{Binding TogglePauseCommand}"
+                        Margin="0,0,8,0">
+                    <TextBlock>
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{DynamicResource Loc_Clipboard_PauseBtn}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPaused}" Value="True">
+                                        <Setter Property="Text" Value="{DynamicResource Loc_Clipboard_ResumeBtn}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Button>
+                <Button Style="{StaticResource FluentButtonStyle}"
+                        Content="{DynamicResource Loc_Clipboard_ClearBtn}"
+                        Click="OnClearHistoryClick" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Search Box -->
+        <TextBox x:Name="FilterBox"
+                 Grid.Row="1"
+                 Style="{StaticResource FluentTextBoxStyle}"
+                 controls:PlaceholderHelper.Placeholder="{DynamicResource Loc_Clipboard_SearchPlaceholder}"
+                 Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,0,0,10" />
+
+        <!-- Clip List -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Margin="0,0,0,10">
+            <Grid>
+                <ListBox x:Name="ClipsList"
+                         ItemsSource="{Binding Entries}"
+                         SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         MouseDoubleClick="OnClipDoubleClick">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="4,2" />
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="B" Background="Transparent" CornerRadius="4" Padding="10,8">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="B" Property="Background" Value="{DynamicResource SubtleHoverBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="B" Property="Background" Value="{DynamicResource SubtleSelectedBrush}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding Preview}"
+                                               FontSize="13"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding MetaLine}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               Margin="0,2,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource SubtleIconButtonStyle}"
+                                            Click="OnPinClipClick"
+                                            ToolTip="Pin / Unpin">
+                                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="&#xE718;" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPinned}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Button>
+                                    <Button Style="{StaticResource SubtleIconButtonStyle}"
+                                            Click="OnDeleteClipClick"
+                                            ToolTip="Delete entry">
+                                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12" Text="&#xE74D;" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Text="{DynamicResource Loc_Clipboard_Empty}"
+                           Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           FontSize="13"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextAlignment="Center"
+                           Margin="24" />
+            </Grid>
+        </Border>
+
+        <!-- Full Content Preview -->
+        <Border Grid.Row="3"
+                Background="{DynamicResource SurfaceSecondaryBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10"
+                Margin="0,0,0,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock Text="{Binding SelectedEntry.FullContent, FallbackValue='Select an entry to preview its full text.'}"
+                           FontFamily="Consolas, Segoe UI"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           TextWrapping="Wrap" />
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer Actions -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{DynamicResource Loc_Clipboard_FooterHint}"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Style="{StaticResource FluentButtonStyle}"
+                        Content="{DynamicResource Loc_Close}"
+                        Click="OnCloseClick"
+                        Margin="0,0,8,0" />
+                <Button Style="{StaticResource FluentAccentButtonStyle}"
+                        Content="{DynamicResource Loc_Clipboard_CopyBtn}"
+                        Command="{Binding CopyEntryCommand}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

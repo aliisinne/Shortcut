@@ -1,0 +1,440 @@
+<Window x:Class="Shortcut.App.Views.LauncherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Shortcut.App.Controls"
+        Title="Shortcut"
+        Width="680"
+        SizeToContent="Height"
+        MaxHeight="600"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Background="Transparent"
+        FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        PreviewKeyDown="OnWindowPreviewKeyDown"
+        Deactivated="OnWindowDeactivated">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      GlassFrameThickness="-1"
+                      ResizeBorderThickness="0"
+                      CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="ResultItemContainerStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="6,1" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="10,7">
+                            <Grid>
+                                <Border x:Name="SelectionPill"
+                                        Width="3" Height="18"
+                                        CornerRadius="1.5"
+                                        Background="{DynamicResource AccentBrush}"
+                                        HorizontalAlignment="Left"
+                                        Margin="-10,0,0,0"
+                                        Visibility="Collapsed" />
+                                <ContentPresenter />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource SubtleHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource SubtleSelectedBrush}" />
+                                <Setter TargetName="SelectionPill" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="RootSurface"
+            Background="{DynamicResource LauncherBackdropTintBrush}"
+            BorderBrush="{DynamicResource CardBorderBrush}"
+            BorderThickness="1">
+        <StackPanel>
+            <!-- Search Input Row -->
+            <Grid Height="56" Margin="14,0,10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Search Icon -->
+                <TextBlock Grid.Column="0"
+                           FontFamily="{StaticResource IconFont}"
+                           FontSize="16"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           Margin="2,0,12,0"
+                           Text="&#xE721;" />
+
+                <!-- Active Scope Prefix Pill -->
+                <Border Grid.Column="1"
+                        Visibility="{Binding HasScopeBadge, Converter={StaticResource BoolToVis}}"
+                        Background="{DynamicResource AccentSubtleBrush}"
+                        CornerRadius="4"
+                        Padding="8,3"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ActiveScopeBadge}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}" />
+                </Border>
+
+                <!-- Search TextBox + Placeholder -->
+                <Grid Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Loc_Launcher_Placeholder}"
+                               FontSize="16"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               IsHitTestVisible="False"
+                               VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <TextBox x:Name="SearchBox"
+                             Text="{Binding QueryText, UpdateSourceTrigger=PropertyChanged}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             FontFamily="{StaticResource UiFont}"
+                             FontSize="16"
+                             Foreground="{DynamicResource TextPrimaryBrush}"
+                             CaretBrush="{DynamicResource TextPrimaryBrush}"
+                             VerticalContentAlignment="Center"
+                             Padding="0" />
+                </Grid>
+
+                <!-- Quick Header Utilities -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                    <Button Style="{StaticResource SubtleIconButtonStyle}"
+                            Command="{Binding OpenClipboardCommand}"
+                            ToolTip="{DynamicResource Loc_Launcher_Tooltip_Clipboard}"
+                            Margin="0,0,2,0">
+                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE77F;" />
+                    </Button>
+                    <Button Style="{StaticResource SubtleIconButtonStyle}"
+                            Command="{Binding OpenSettingsCommand}"
+                            ToolTip="{DynamicResource Loc_Launcher_Tooltip_Settings}">
+                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE713;" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Inline Status / Error Banner -->
+            <Border Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVis}}"
+                    Padding="14,8"
+                    BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource DividerBrush}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource DangerSubtleBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+
+            <!-- Risky Action Inline Confirmation Bar -->
+            <Border Visibility="{Binding HasPendingConfirmation, Converter={StaticResource BoolToVis}}"
+                    Background="{DynamicResource WarningBgBrush}"
+                    BorderBrush="{DynamicResource DividerBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="16,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               FontFamily="{StaticResource IconFont}"
+                               FontSize="18"
+                               Foreground="{DynamicResource WarningFgBrush}"
+                               VerticalAlignment="Top"
+                               Margin="0,2,12,0"
+                               Text="&#xE7BA;" />
+
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="{Binding ConfirmationTitle}"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding ConfirmationMessage}"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource FluentButtonStyle}"
+                                Content="{DynamicResource Loc_Cancel}"
+                                Command="{Binding CancelPendingConfirmationCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Style="{StaticResource FluentDangerButtonStyle}"
+                                Content="{DynamicResource Loc_Confirm}"
+                                Command="{Binding ConfirmPendingActionCommand}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Divider -->
+            <Border Height="1" Background="{DynamicResource DividerBrush}" />
+
+            <!-- Section Header + Quick Scope Chips -->
+            <Grid Margin="14,8,14,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="{Binding SectionHeaderText}"
+                           FontSize="11.5"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           VerticalAlignment="Center" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource FluentButtonStyle}"
+                            Padding="9,3" MinHeight="24" FontSize="11" Margin="0,0,5,0"
+                            Content="{DynamicResource Loc_Launcher_Chip_Commands}"
+                            Tag="&gt; "
+                            Click="OnQuickFilterClick" />
+                    <Button Style="{StaticResource FluentButtonStyle}"
+                            Padding="9,3" MinHeight="24" FontSize="11" Margin="0,0,5,0"
+                            Content="{DynamicResource Loc_Launcher_Chip_Clipboard}"
+                            Tag="cb "
+                            Click="OnQuickFilterClick" />
+                    <Button Style="{StaticResource FluentButtonStyle}"
+                            Padding="9,3" MinHeight="24" FontSize="11"
+                            Content="{DynamicResource Loc_Launcher_Chip_Favorites}"
+                            Tag="fav "
+                            Click="OnQuickFilterClick" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Results ListBox -->
+            <ListBox x:Name="ResultsList"
+                     ItemsSource="{Binding Results}"
+                     SelectedItem="{Binding SelectedResult, Mode=TwoWay}"
+                     Visibility="{Binding HasResults, Converter={StaticResource BoolToVis}}"
+                     ItemContainerStyle="{StaticResource ResultItemContainerStyle}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     MaxHeight="396"
+                     Padding="0,0,0,6"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     VirtualizingPanel.IsVirtualizing="True"
+                     SelectionChanged="OnResultsSelectionChanged"
+                     MouseDoubleClick="OnResultsDoubleClick">
+                <ListBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="{DynamicResource Loc_Launcher_Context_Open}" InputGestureText="Enter" Click="OnContextOpenClick" />
+                        <MenuItem Header="{DynamicResource Loc_Launcher_Context_Secondary}" InputGestureText="Ctrl+Shift+Enter" Click="OnContextSecondaryClick" />
+                        <MenuItem Header="{DynamicResource Loc_Launcher_Context_Pin}" InputGestureText="Alt+P" Click="OnContextPinClick" />
+                        <MenuItem Header="{DynamicResource Loc_Launcher_Context_Copy}" InputGestureText="Ctrl+C" Click="OnContextCopyClick" />
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="36" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Real Windows Icon or Fluent Glyph -->
+                            <Grid Grid.Column="0" Width="28" Height="28" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                <Image Source="{Binding Icon}"
+                                       Width="24" Height="24"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       Visibility="{Binding HasImageIcon, Converter={StaticResource BoolToVis}}" />
+
+                                <Border Width="28" Height="28"
+                                        CornerRadius="4"
+                                        Background="{DynamicResource BadgeBackgroundBrush}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasImageIcon}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock FontFamily="{StaticResource IconFont}"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Text="{Binding Glyph}" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Title + Subtitle -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0,10,0">
+                                <controls:HighlightedTextBlock SourceText="{Binding Title}"
+                                                               HighlightIndices="{Binding TitleMatchIndices}"
+                                                               HighlightBrush="{DynamicResource AccentBrush}"
+                                                               FontSize="13.5"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Subtitle}"
+                                           FontSize="11.5"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,1,0,0" />
+                            </StackPanel>
+
+                            <!-- Category Tag -->
+                            <Border Grid.Column="2"
+                                    Background="{DynamicResource BadgeBackgroundBrush}"
+                                    CornerRadius="3"
+                                    Padding="6,2"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="{Binding CategoryLabel}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </Border>
+
+                            <!-- Pin / Unpin Favorite Button -->
+                            <Button Grid.Column="3"
+                                    Style="{StaticResource SubtleIconButtonStyle}"
+                                    Width="26" Height="26"
+                                    Visibility="{Binding CanPin, Converter={StaticResource BoolToVis}}"
+                                    Click="OnPinButtonClick"
+                                    ToolTip="{DynamicResource Loc_Launcher_Tooltip_Pin}">
+                                <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="&#xE734;" />
+                                            <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                    <Setter Property="Text" Value="&#xE735;" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource FavoriteStarBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Empty State -->
+            <Border Visibility="{Binding ShowEmptyPlaceholder, Converter={StaticResource BoolToVis}}"
+                    Padding="20,24">
+                <TextBlock Text="{Binding EmptyStateMessage}"
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Subtle Footer Hint Bar -->
+            <Border BorderBrush="{DynamicResource DividerBrush}"
+                    BorderThickness="0,1,0,0"
+                    Background="{DynamicResource SurfaceSecondaryBrush}"
+                    Opacity="0.88"
+                    Padding="14,7">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Style="{StaticResource KeycapBorderStyle}" Margin="0,0,5,0">
+                            <TextBlock Text="Enter" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                        <TextBlock Text="{Binding SelectedResult.PrimaryHint, FallbackValue=Open}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,14,0" />
+
+                        <Border Style="{StaticResource KeycapBorderStyle}" Margin="0,0,5,0">
+                            <TextBlock Text="Alt+P" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                        <TextBlock Text="{DynamicResource Loc_Launcher_Hint_Favorite}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,14,0" />
+
+                        <TextBlock Text="{Binding SelectedResult.SecondaryHint}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Style="{StaticResource KeycapBorderStyle}" Margin="0,0,5,0">
+                            <TextBlock Text="Esc" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                        <TextBlock Text="{DynamicResource Loc_Close}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Border>
+</Window>

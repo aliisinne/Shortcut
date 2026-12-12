@@ -1,0 +1,173 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Branding & Common -->
+    <sys:String x:Key="Loc_AppSubtitle">Windows Başlatıcısı</sys:String>
+    <sys:String x:Key="Loc_Cancel">İptal</sys:String>
+    <sys:String x:Key="Loc_Confirm">Onayla</sys:String>
+    <sys:String x:Key="Loc_Close">Kapat</sys:String>
+    <sys:String x:Key="Loc_On">Açık</sys:String>
+    <sys:String x:Key="Loc_Off">Kapalı</sys:String>
+    <sys:String x:Key="Loc_VersionFormat">Sürüm {0}</sys:String>
+
+    <!-- Launcher -->
+    <sys:String x:Key="Loc_Launcher_Placeholder">Uygulama, dosya, komut arayın veya hesaplama için = yazın...</sys:String>
+    <sys:String x:Key="Loc_Launcher_Tooltip_Clipboard">Pano Geçmişi (veya 'cb ' yazın)</sys:String>
+    <sys:String x:Key="Loc_Launcher_Tooltip_Settings">Shortcut Ayarları (Ctrl+,)</sys:String>
+    <sys:String x:Key="Loc_Launcher_Tooltip_Pin">Favorilere Sabitle / Kaldır (Alt+P)</sys:String>
+    <sys:String x:Key="Loc_Launcher_Chip_Commands">&gt; Komutlar</sys:String>
+    <sys:String x:Key="Loc_Launcher_Chip_Clipboard">cb Pano</sys:String>
+    <sys:String x:Key="Loc_Launcher_Chip_Favorites">fav Favoriler</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_FavRecent">Favoriler ve Son Kullanılanlar</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_BestMatches">En İyi Eşleşmeler</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_Commands">Hızlı Komutlar</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_Clipboard">Pano Geçmişi</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_Files">Dosyalar ve Klasörler</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_Favorites">Sabitlenen Favoriler</sys:String>
+    <sys:String x:Key="Loc_Launcher_Header_Calculator">Hesap Makinesi</sys:String>
+    <sys:String x:Key="Loc_Launcher_Scope_Commands">Komutlar</sys:String>
+    <sys:String x:Key="Loc_Launcher_Scope_Clipboard">Pano</sys:String>
+    <sys:String x:Key="Loc_Launcher_Scope_Files">Dosyalar</sys:String>
+    <sys:String x:Key="Loc_Launcher_Scope_Favorites">Favoriler</sys:String>
+    <sys:String x:Key="Loc_Launcher_Scope_Apps">Uygulamalar</sys:String>
+    <sys:String x:Key="Loc_Launcher_Scope_Calculator">Hesap</sys:String>
+    <sys:String x:Key="Loc_Launcher_EmptyInitial">Uygulama, dosya, klasör veya sistem komutu bulmak için yazmaya başlayın. Komutlar için &gt;, pano için cb yazabilirsiniz.</sys:String>
+    <sys:String x:Key="Loc_Launcher_EmptyNoMatches">"{0}" için sonuç bulunamadı</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_Open">Aç</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_Run">Çalıştır</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_Copy">Kopyala</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_Confirm">Onayla</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_OpenFolder">Klasörü aç</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_OpenUrl">Bağlantıyı aç</sys:String>
+    <sys:String x:Key="Loc_Launcher_Hint_Favorite">Favori</sys:String>
+    <sys:String x:Key="Loc_Launcher_Context_Open">Aç / Çalıştır</sys:String>
+    <sys:String x:Key="Loc_Launcher_Context_Secondary">İkincil İşlemi Çalıştır</sys:String>
+    <sys:String x:Key="Loc_Launcher_Context_Pin">Favorilere Sabitle / Kaldır</sys:String>
+    <sys:String x:Key="Loc_Launcher_Context_Copy">Hedefi Kopyala</sys:String>
+    <sys:String x:Key="Loc_Launcher_Notice_Pinned">'{0}' favorilere sabitlendi.</sys:String>
+    <sys:String x:Key="Loc_Launcher_Notice_Unpinned">'{0}' favorilerden kaldırıldı.</sys:String>
+    <sys:String x:Key="Loc_Launcher_Notice_Copied">Panoya kopyalandı.</sys:String>
+
+    <!-- Hotkey Recorder -->
+    <sys:String x:Key="Loc_Hotkey_ClickToChange">Değiştirmek için tıklayın</sys:String>
+    <sys:String x:Key="Loc_Hotkey_PressKeys">Tuşlara basın...</sys:String>
+    <sys:String x:Key="Loc_Hotkey_EscCancel">İptal için Esc</sys:String>
+    <sys:String x:Key="Loc_Hotkey_NeedModifier">Ctrl/Alt/Shift/Win ekleyin</sys:String>
+    <sys:String x:Key="Loc_Hotkey_Updated">Genel kısayol {0} olarak güncellendi.</sys:String>
+
+    <!-- Settings Navigation -->
+    <sys:String x:Key="Loc_Settings_WindowTitle">Shortcut Ayarları</sys:String>
+    <sys:String x:Key="Loc_Settings_Nav_General">Genel</sys:String>
+    <sys:String x:Key="Loc_Settings_Nav_Search">Arama ve Dizin</sys:String>
+    <sys:String x:Key="Loc_Settings_Nav_Favorites">Favoriler</sys:String>
+    <sys:String x:Key="Loc_Settings_Nav_Clipboard">Pano Geçmişi</sys:String>
+    <sys:String x:Key="Loc_Settings_Nav_Plugins">Eklentiler</sys:String>
+    <sys:String x:Key="Loc_Settings_Nav_About">Gizlilik ve Hakkında</sys:String>
+    <sys:String x:Key="Loc_Settings_AutoSaved">Değişiklikler otomatik olarak kaydedilir.</sys:String>
+
+    <!-- Settings: General -->
+    <sys:String x:Key="Loc_Settings_General_Language_Title">Dil</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Language_Desc">Shortcut arayüzünün görüntüleme dilini seçin</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Theme_Title">Uygulama teması</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Theme_Desc">Windows 11 temanızla eşleştirin veya Açık / Koyu tema seçin</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Hotkey_Title">Genel başlatıcı kısayolu</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Hotkey_Desc">Shortcut penceresini Windows'un her yerinden açmak için kullanın</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Startup_Title">Windows ile birlikte başlat</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Startup_Desc">Oturum açıldığında sistem tepsisinde sessizce çalışsın</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Monitor_Title">Aktif monitörde aç</sys:String>
+    <sys:String x:Key="Loc_Settings_General_Monitor_Desc">Başlatıcıyı fare imlecinin bulunduğu ekranda ortala</sys:String>
+    <sys:String x:Key="Loc_Settings_General_AutoHide_Title">Odak kaybolduğunda gizle</sys:String>
+    <sys:String x:Key="Loc_Settings_General_AutoHide_Desc">Başka bir pencereye tıklandığında başlatıcıyı otomatik kapat</sys:String>
+
+    <!-- Settings: Search & Index -->
+    <sys:String x:Key="Loc_Settings_Search_IndexStatus_Title">Arama dizini durumu</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Rebuild">Dizini Yenile</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_IndexStatsFormat">{0:N0} uygulama • {1:N0} dosya ve klasör dizinlendi</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Scanning">Uygulamalar ve klasörler taranıyor...</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Sources_Title">Arama kaynakları ve sıralama</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Apps">Yüklü Windows uygulamaları</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Files">Dizinlenen klasörlerdeki dosya ve dizinler</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Commands">Hızlı sistem komutları</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_Fuzzy">Yazım hatası toleranslı akıllı eşleştirme</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_ShowFavorites">Arama kutusu boşken sabitlenen favorileri göster</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_ShowRecent">Arama kutusu boşken son kullanılan uygulamaları göster</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_MaxResults">Görünecek en fazla sonuç sayısı</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_IndexedFolders_Title">Dizinlenen klasörler</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_IndexedFolders_Desc">Arka planda düşük kaynakla dizinlenir ve değişiklikler canlı takip edilir</sys:String>
+    <sys:String x:Key="Loc_Settings_Search_AddFolder">Klasör Ekle</sys:String>
+
+    <!-- Settings: Favorites -->
+    <sys:String x:Key="Loc_Settings_Favorites_Subtitle">Başlatıcıda herhangi bir uygulama, dosya, klasör veya komutu Alt+P ya da yıldız simgesiyle sabitleyebilirsiniz.</sys:String>
+    <sys:String x:Key="Loc_Settings_Favorites_Empty">Henüz sabitlenmiş favori yok. Shortcut'ı açıp bir uygulama veya klasör arayın ve Alt+P ile sabitleyin.</sys:String>
+
+    <!-- Settings: Clipboard -->
+    <sys:String x:Key="Loc_Settings_Clipboard_Enable_Title">Pano geçmişini etkinleştir</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_Enable_Desc">Kopyalanan metinleri yerel SQLite veritabanında saklayarak aramanızı sağlar</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_Pause">Pano izlemeyi geçici olarak duraklat</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_MaxItems">Saklanacak en fazla kayıt sayısı</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_Retention">Sabitlenmeyen kayıtları otomatik sil (gün)</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_Privacy_Title">Gizlilik korumaları</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_WinFlags_Title">Windows pano gizlilik işaretlerine uy</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_WinFlags_Desc">Şifre yöneticileri veya Windows tarafından gizli işaretlenen içerikleri kaydetme</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_FilterSecrets_Title">Hassas metin kalıplarını filtrele</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_FilterSecrets_Desc">API anahtarları, JWT, özel anahtarlar, kart numaraları ve güçlü parolaları otomatik atla</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_ClearOnExit">Shortcut kapanırken sabitlenmeyen pano geçmişini temizle</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_ExcludedApps_Title">Hariç tutulan uygulamalar</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_ExcludedApps_Desc">Bu işlem adlarından kopyalanan metinler hiçbir zaman kaydedilmez</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_ExcludedPlaceholder">İşlem adı (örn. KeePassXC, Bitwarden)</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_AddApp">Uygulama Ekle</sys:String>
+    <sys:String x:Key="Loc_Settings_Clipboard_ClearAll">Tüm Pano Geçmişini Temizle</sys:String>
+
+    <!-- Settings: Plugins -->
+    <sys:String x:Key="Loc_Settings_Plugins_Subtitle">Shortcut'ı yerleşik veya IShortcutPlugin uygulayan harici .NET eklentileriyle genişletin</sys:String>
+    <sys:String x:Key="Loc_Settings_Plugins_OpenFolder">Eklenti Klasörünü Aç</sys:String>
+
+    <!-- Settings: Privacy & About -->
+    <sys:String x:Key="Loc_Settings_Privacy_TrackUsage_Title">Son kullanılanları ve kullanım sıklığını takip et</sys:String>
+    <sys:String x:Key="Loc_Settings_Privacy_TrackUsage_Desc">Sık kullandığınız uygulamaları üstte göstermek için %100 yerel olarak SQLite'ta saklanır</sys:String>
+    <sys:String x:Key="Loc_Settings_Privacy_ConfirmRisky_Title">Riskli komutlarda onay iste</sys:String>
+    <sys:String x:Key="Loc_Settings_Privacy_ConfirmRisky_Desc">Kapatma, yeniden başlatma, oturum kapatma, uyku veya Geri Dönüşüm Kutusu boşaltma öncesi sor</sys:String>
+    <sys:String x:Key="Loc_Settings_Privacy_ClearRecent">Son Kullanım Geçmişini Temizle</sys:String>
+    <sys:String x:Key="Loc_Settings_Privacy_OpenData">Yerel Veri Klasörünü Aç</sys:String>
+    <sys:String x:Key="Loc_Settings_Privacy_ResetDefaults">Ayarları Varsayılana Sıfırla</sys:String>
+    <sys:String x:Key="Loc_Settings_Shortcuts_Title">Klavye kısayolları ve arama önekleri</sys:String>
+    <sys:String x:Key="Loc_Settings_About_Title">Windows için Shortcut</sys:String>
+    <sys:String x:Key="Loc_Settings_About_Meta">Sürüm {0} • .NET 8 WPF • SQLite Yerel Depolama • MIT Lisansı</sys:String>
+    <sys:String x:Key="Loc_Settings_About_PrivacyNote">Tüm indeksleme, kullanım geçmişi ve pano kayıtları yalnızca cihazınızda tutulur. Shortcut hiçbir telemetri göndermez.</sys:String>
+
+    <!-- Clipboard Window -->
+    <sys:String x:Key="Loc_Clipboard_WindowTitle">Shortcut — Pano Geçmişi</sys:String>
+    <sys:String x:Key="Loc_Clipboard_PauseBtn">İzlemeyi Duraklat</sys:String>
+    <sys:String x:Key="Loc_Clipboard_ResumeBtn">İzlemeyi Sürdür</sys:String>
+    <sys:String x:Key="Loc_Clipboard_ClearBtn">Geçmişi Temizle</sys:String>
+    <sys:String x:Key="Loc_Clipboard_SearchPlaceholder">Kayıtlı pano öğelerinde ara...</sys:String>
+    <sys:String x:Key="Loc_Clipboard_Empty">Henüz pano kaydı yok. Windows'ta herhangi bir metni kopyaladığınızda burada görünür.</sys:String>
+    <sys:String x:Key="Loc_Clipboard_PreviewFallback">Tam metni görmek için bir kayıt seçin.</sys:String>
+    <sys:String x:Key="Loc_Clipboard_FooterHint">Seçili öğeyi tekrar panoya kopyalamak için çift tıklayın veya Enter'a basın</sys:String>
+    <sys:String x:Key="Loc_Clipboard_CopyBtn">Panoya Kopyala</sys:String>
+    <sys:String x:Key="Loc_Clipboard_SavedCount">{0} kayıtlı öğe</sys:String>
+
+    <!-- System Tray -->
+    <sys:String x:Key="Loc_Tray_Open">Shortcut'ı Aç</sys:String>
+    <sys:String x:Key="Loc_Tray_Clipboard">Pano Geçmişi</sys:String>
+    <sys:String x:Key="Loc_Tray_Settings">Ayarlar</sys:String>
+    <sys:String x:Key="Loc_Tray_PauseClipboard">Pano İzlemeyi Duraklat</sys:String>
+    <sys:String x:Key="Loc_Tray_ResumeClipboard">Pano İzlemeyi Sürdür</sys:String>
+    <sys:String x:Key="Loc_Tray_RebuildIndex">Arama Dizinini Yenile</sys:String>
+    <sys:String x:Key="Loc_Tray_Exit">Shortcut'tan Çık</sys:String>
+
+    <!-- Confirmation Dialogs -->
+    <sys:String x:Key="Loc_Dialog_ClearUnpinned_Title">Pano geçmişi temizlensin mi?</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearUnpinned_Msg">Sabitlenmemiş tüm pano kayıtları kalıcı olarak silinecek. Sabitlenen öğeler korunacaktır.</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearUnpinned_Btn">Sabitlenmeyenleri Sil</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearAllClip_Title">Tüm pano geçmişi temizlensin mi?</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearAllClip_Msg">Sabitlenenler dahil tüm kayıtlı pano öğeleri kalıcı olarak silinecektir.</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearAllClip_Btn">Tümünü Temizle</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearRecent_Title">Son kullanım geçmişi temizlensin mi?</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearRecent_Msg">Kullanım sayıları ve son açılan sıralama verileri sıfırlanacaktır. Favoriler etkilenmez.</sys:String>
+    <sys:String x:Key="Loc_Dialog_ClearRecent_Btn">Geçmişi Temizle</sys:String>
+    <sys:String x:Key="Loc_Dialog_Reset_Title">Ayarlar varsayılana sıfırlansın mı?</sys:String>
+    <sys:String x:Key="Loc_Dialog_Reset_Msg">Tema, dil, kısayol, dizinlenen klasörler ve pano tercihleri varsayılan değerlerine dönecektir.</sys:String>
+    <sys:String x:Key="Loc_Dialog_Reset_Btn">Varsayılana Sıfırla</sys:String>
+</ResourceDictionary>

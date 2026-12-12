@@ -1,0 +1,633 @@
+<Window x:Class="Shortcut.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Shortcut.App.Controls"
+        Title="{DynamicResource Loc_Settings_WindowTitle}"
+        Icon="pack://application:,,,/Assets/Shortcut.ico"
+        Width="880"
+        Height="660"
+        MinWidth="760"
+        MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="{StaticResource UiFont}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="244" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Rail -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource SurfaceSecondaryBrush}"
+                BorderBrush="{DynamicResource DividerBrush}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header with Custom Logo -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="16,18,16,16" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/ShortcutLogo.png"
+                           Width="34" Height="34"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           Margin="0,0,11,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Shortcut"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{DynamicResource Loc_AppSubtitle}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   Margin="0,1,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Navigation List -->
+                <ListBox x:Name="NavList"
+                         Grid.Row="1"
+                         SelectedIndex="{Binding SelectedSectionIndex, Mode=TwoWay}"
+                         ItemContainerStyle="{StaticResource NavListBoxItemStyle}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="OnNavSelectionChanged">
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE713;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_Settings_Nav_General}" FontSize="13.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE721;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_Settings_Nav_Search}" FontSize="13.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE734;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_Settings_Nav_Favorites}" FontSize="13.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE77F;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_Settings_Nav_Clipboard}" FontSize="13.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xEA86;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_Settings_Nav_Plugins}" FontSize="13.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" FontSize="14" Text="&#xE946;" Margin="0,0,10,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Loc_Settings_Nav_About}" FontSize="13.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+
+                <!-- Version Footer -->
+                <TextBlock Grid.Row="2"
+                           Margin="18,10,16,14"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextTertiaryBrush}"
+                           Text="{Binding VersionFormatted}" />
+            </Grid>
+        </Border>
+
+        <!-- Right Content Pane -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="28,22,28,24">
+                <Grid>
+                    <!-- 0. GENERAL -->
+                    <StackPanel x:Name="PanelGeneral" Visibility="Visible">
+                        <TextBlock Text="{DynamicResource Loc_Settings_Nav_General}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16" />
+
+                        <!-- Language Selector (EN / TR / RU / ZH-CN) -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Language_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Language_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1"
+                                          Width="165"
+                                          VerticalAlignment="Center"
+                                          ItemsSource="{Binding Languages}"
+                                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Appearance / Theme -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Theme_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Theme_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1"
+                                          Width="165"
+                                          VerticalAlignment="Center"
+                                          ItemsSource="{Binding ThemeModes}"
+                                          SelectedItem="{Binding ThemeMode, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Global Hotkey -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource Loc_Settings_General_Hotkey_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_General_Hotkey_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <controls:HotkeyRecorderBox x:Name="HotkeyBox"
+                                                                Grid.Column="1"
+                                                                VerticalAlignment="Center"
+                                                                Hotkey="{Binding LauncherHotkey, Mode=TwoWay}"
+                                                                HotkeyRecorded="OnHotkeyRecorded" />
+                                </Grid>
+                                <TextBlock Text="{Binding HotkeyStatusMessage}"
+                                           FontSize="12"
+                                           Margin="0,8,0,0"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HotkeyStatusMessage}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsHotkeyStatusError}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Launch at Startup -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Startup_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Startup_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding LaunchAtStartup, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Multi-monitor -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Monitor_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_Monitor_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding OpenOnActiveMonitor, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Hide on focus loss -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,12,0">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_AutoHide_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_General_AutoHide_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <CheckBox Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding HideOnDeactivate, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 1. SEARCH & INDEX -->
+                    <StackPanel x:Name="PanelSearch" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Loc_Settings_Nav_Search}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16" />
+
+                        <!-- Index Status -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_IndexStatus_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{Binding IndexStatsText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Style="{StaticResource FluentButtonStyle}"
+                                        Content="{DynamicResource Loc_Settings_Search_Rebuild}"
+                                        Command="{Binding RebuildIndexCommand}" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Search Sources -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_Settings_Search_Sources_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+
+                                <Grid Margin="0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_Apps}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding SearchApplications, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_Files}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding SearchFilesAndFolders, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_Commands}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding SearchCommands, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_Fuzzy}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding EnableFuzzyTypoTolerance, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_ShowFavorites}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding ShowFavoritesOnEmptyQuery, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_ShowRecent}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding ShowRecentOnEmptyQuery, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,8,0,0">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Search_MaxResults}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Slider Minimum="5" Maximum="30" Width="130" Value="{Binding MaxResults, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding MaxResults}" Width="28" TextAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Indexed Folders -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Search_IndexedFolders_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Search_IndexedFolders_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                    <Button HorizontalAlignment="Right" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource Loc_Settings_Search_AddFolder}" Command="{Binding AddIndexedFolderCommand}" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding IndexedFolders}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="4" Padding="10,6" Margin="0,2">
+                                                <Grid>
+                                                    <TextBlock Text="{Binding}" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,36,0" />
+                                                    <Button HorizontalAlignment="Right"
+                                                            Style="{StaticResource SubtleIconButtonStyle}"
+                                                            Click="OnRemoveFolderClick">
+                                                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12" Text="&#xE74D;" />
+                                                    </Button>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 2. FAVORITES -->
+                    <StackPanel x:Name="PanelFavorites" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Loc_Settings_Nav_Favorites}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                        <TextBlock Text="{DynamicResource Loc_Settings_Favorites_Subtitle}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+                        <Border Padding="20,24">
+                            <Border.Style>
+                                <Style TargetType="Border" BasedOn="{StaticResource SettingsCardStyle}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Favorites.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{DynamicResource Loc_Settings_Favorites_Empty}"
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap" />
+                        </Border>
+
+                        <ItemsControl ItemsSource="{Binding Favorites}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsCardStyle}" Padding="14,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                                <TextBlock Text="{Binding Target}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,12,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource SubtleIconButtonStyle}" Click="OnMoveFavoriteUpClick">
+                                                    <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12" Text="&#xE70E;" />
+                                                </Button>
+                                                <Button Style="{StaticResource SubtleIconButtonStyle}" Click="OnMoveFavoriteDownClick">
+                                                    <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12" Text="&#xE70D;" />
+                                                </Button>
+                                                <Button Style="{StaticResource SubtleIconButtonStyle}" Click="OnLaunchFavoriteClick">
+                                                    <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12" Text="&#xE8A7;" />
+                                                </Button>
+                                                <Button Style="{StaticResource SubtleIconButtonStyle}" Click="OnRemoveFavoriteClick">
+                                                    <TextBlock FontFamily="{StaticResource IconFont}" FontSize="12" Text="&#xE74D;" />
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- 3. CLIPBOARD HISTORY -->
+                    <StackPanel x:Name="PanelClipboard" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Loc_Settings_Nav_Clipboard}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16" />
+
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,4">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_Enable_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_Enable_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding ClipboardEnabled, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,8,0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_Pause}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding ClipboardPaused, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,8,0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_MaxItems}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Slider Minimum="25" Maximum="500" Width="130" Value="{Binding ClipboardMaxItems, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="25" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding ClipboardMaxItems}" Width="34" TextAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,8,0,4">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_Retention}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Slider Minimum="1" Maximum="90" Width="130" Value="{Binding ClipboardRetentionDays, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding ClipboardRetentionDays}" Width="34" TextAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Clipboard Privacy -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_Privacy_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+
+                                <Grid Margin="0,4">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_WinFlags_Title}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_WinFlags_Desc}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding RespectWindowsPrivacyFormats, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,6">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_FilterSecrets_Title}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_FilterSecrets_Desc}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding FilterSensitivePatterns, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,6">
+                                    <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_ClearOnExit}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding ClearClipboardOnExit, Mode=TwoWay}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Excluded Apps -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_ExcludedApps_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{DynamicResource Loc_Settings_Clipboard_ExcludedApps_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,10" />
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Style="{StaticResource FluentTextBoxStyle}"
+                                             controls:PlaceholderHelper.Placeholder="{DynamicResource Loc_Settings_Clipboard_ExcludedPlaceholder}"
+                                             Text="{Binding NewExcludedAppName, UpdateSourceTrigger=PropertyChanged}"
+                                             Margin="0,0,8,0" />
+                                    <Button Grid.Column="1" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource Loc_Settings_Clipboard_AddApp}" Command="{Binding AddExcludedAppCommand}" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding ExcludedApps}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource BadgeBackgroundBrush}" CornerRadius="4" Padding="8,4" Margin="0,0,6,6">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                    <Button Style="{StaticResource SubtleIconButtonStyle}" Width="18" Height="18" Padding="0" Click="OnRemoveExcludedAppClick">
+                                                        <TextBlock FontFamily="{StaticResource IconFont}" FontSize="9" Text="&#xE711;" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Button HorizontalAlignment="Left"
+                                        Margin="0,10,0,0"
+                                        Style="{StaticResource FluentButtonStyle}"
+                                        Content="{DynamicResource Loc_Settings_Clipboard_ClearAll}"
+                                        Click="OnClearAllClipboardClick" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 4. PLUGINS -->
+                    <StackPanel x:Name="PanelPlugins" Visibility="Collapsed">
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="{DynamicResource Loc_Settings_Nav_Plugins}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="{DynamicResource Loc_Settings_Plugins_Subtitle}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <Button Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource Loc_Settings_Plugins_OpenFolder}" Command="{Binding OpenPluginsFolderCommand}" />
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Plugins}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsCardStyle}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                                    <Border Background="{DynamicResource BadgeBackgroundBrush}" CornerRadius="3" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Version}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                    </Border>
+                                                    <Border Background="{DynamicResource AccentSubtleBrush}" CornerRadius="3" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding PrefixBadge}" FontSize="11" Foreground="{DynamicResource AccentBrush}" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                            <CheckBox Grid.Column="1"
+                                                      Style="{StaticResource FluentToggleSwitchStyle}"
+                                                      IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                      Click="OnPluginToggleClick" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- 5. PRIVACY & ABOUT -->
+                    <StackPanel x:Name="PanelAbout" Visibility="Collapsed">
+                        <TextBlock Text="{DynamicResource Loc_Settings_Nav_About}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,16" />
+
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,4">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Privacy_TrackUsage_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Privacy_TrackUsage_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding TrackRecentUsage, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,8,0,4">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Privacy_ConfirmRisky_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock Text="{DynamicResource Loc_Settings_Privacy_ConfirmRisky_Desc}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <CheckBox HorizontalAlignment="Right" Style="{StaticResource FluentToggleSwitchStyle}" IsChecked="{Binding ConfirmRiskyCommands, Mode=TwoWay}" />
+                                </Grid>
+
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource Loc_Settings_Privacy_ClearRecent}" Click="OnClearRecentClick" Margin="0,0,8,6" />
+                                    <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource Loc_Settings_Privacy_OpenData}" Command="{Binding OpenDataFolderCommand}" Margin="0,0,8,6" />
+                                    <Button Style="{StaticResource FluentButtonStyle}" Content="{DynamicResource Loc_Settings_Privacy_ResetDefaults}" Click="OnResetDefaultsClick" Margin="0,0,0,6" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Keyboard Shortcuts Reference -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Loc_Settings_Shortcuts_Title}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                                <TextBlock FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" LineHeight="21" TextWrapping="Wrap">
+                                    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="Alt + Space" /> — Toggle Shortcut    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="Enter" /> — Launch / Copy    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="Alt + P" /> — Pin Favorite&#x0a;
+                                    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="Ctrl + Shift + Enter" /> — Admin / Reveal    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="Ctrl + ," /> — Settings    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="Ctrl + Shift + V" /> — Clipboard&#x0a;
+                                    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="&gt; " /> Commands    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="cb " /> Clipboard    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="f " /> Files    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="fav " /> Favorites    <Run FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Text="= " /> Calculator
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- About Card with Custom Logo -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="pack://application:,,,/Assets/ShortcutLogo.png"
+                                       Width="44" Height="44"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       VerticalAlignment="Top"
+                                       Margin="0,2,14,0" />
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource Loc_Settings_About_Title}" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{Binding AboutMetaFormatted}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0" />
+                                    <TextBlock Text="{DynamicResource Loc_Settings_About_PrivacyNote}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Bottom Toast Feedback Strip -->
+            <Border Grid.Row="1"
+                    Background="{DynamicResource SurfaceSecondaryBrush}"
+                    BorderBrush="{DynamicResource DividerBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="18,8">
+                <TextBlock FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="{Binding ToastMessage}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ToastMessage}" Value="{x:Null}">
+                                    <Setter Property="Text" Value="{DynamicResource Loc_Settings_AutoSaved}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

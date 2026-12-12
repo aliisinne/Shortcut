@@ -1,0 +1,17 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+TestResults/
+coverage/
+
+# Published artifacts
+dist/
+publish/
+
+# OS
+Thumbs.db
+Desktop.ini

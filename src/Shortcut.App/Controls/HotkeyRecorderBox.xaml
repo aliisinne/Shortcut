@@ -1,0 +1,36 @@
+<UserControl x:Class="Shortcut.App.Controls.HotkeyRecorderBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True">
+    <Border x:Name="OuterBorder"
+            Background="{DynamicResource ControlFillBrush}"
+            BorderBrush="{DynamicResource ControlBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="4"
+            Padding="10,6"
+            MinWidth="170"
+            Cursor="Hand"
+            MouseLeftButtonDown="OnBorderClick">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="DisplayText"
+                       FontFamily="{StaticResource UiFont}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       VerticalAlignment="Center"
+                       Text="Alt + Space" />
+            <TextBlock x:Name="HintText"
+                       Grid.Column="1"
+                       Margin="10,0,0,0"
+                       FontFamily="{StaticResource UiFont}"
+                       FontSize="11"
+                       Foreground="{DynamicResource TextTertiaryBrush}"
+                       VerticalAlignment="Center"
+                       Text="{DynamicResource Loc_Hotkey_ClickToChange}" />
+        </Grid>
+    </Border>
+</UserControl>

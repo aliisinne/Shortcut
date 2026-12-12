@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shortcut.App/Shortcut.App.csproj" />
+    <Project Path="src/Shortcut.Core/Shortcut.Core.csproj" />
+    <Project Path="src/Shortcut.Infrastructure/Shortcut.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shortcut.Tests/Shortcut.Tests.csproj" />
+  </Folder>
+</Solution>
