@@ -20,6 +20,7 @@
     <ProjectReference Include="..\..\src\Shortcut.Core\Shortcut.Core.csproj" />
     <ProjectReference Include="..\..\src\Shortcut.Infrastructure\Shortcut.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Shortcut.App\Shortcut.App.csproj" />
+    <ProjectReference Include="..\..\src\Shortcut.Setup\Shortcut.Setup.csproj" />
   </ItemGroup>
 
   <ItemGroup>

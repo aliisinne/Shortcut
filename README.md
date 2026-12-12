@@ -5,7 +5,7 @@
 
   <p>
     <strong>A fast, native Windows 10 &amp; 11 desktop launcher crafted with Fluent Design.</strong><br />
-    Instantly search installed apps, files, folders, system commands, favorites, and privacy-aware clipboard history from a single keystroke.
+    Instantly search installed apps, files, folders, system commands, favorites, and privacy-first clipboard history from a single keystroke.
   </p>
 
   <p>
@@ -15,7 +15,30 @@
     <img src="https://img.shields.io/badge/Languages-EN%20%C2%B7%20TR%20%C2%B7%20RU%20%C2%B7%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-2F855A?style=flat-square" alt="Languages" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
   </p>
+
+  <p>
+    <a href="https://github.com/aliisinne/Shortcut/releases/latest/download/ShortcutSetup.exe">
+      <img src="https://img.shields.io/badge/Download%20Installer-ShortcutSetup.exe-0067C0?style=for-the-badge&logo=windows11&logoColor=white" alt="Download Installer" />
+    </a>
+    &nbsp;
+    <a href="https://github.com/aliisinne/Shortcut/releases/latest/download/Shortcut-Portable-win-x64.exe">
+      <img src="https://img.shields.io/badge/Download%20Portable-Shortcut.exe-2B2B2B?style=for-the-badge&logo=windows&logoColor=white" alt="Download Portable" />
+    </a>
+  </p>
 </div>
+
+---
+
+## Download & Install
+
+No external `.NET` runtime installation is required — both releases are **self-contained Windows x64 binaries**:
+
+| Package | File | Recommended For |
+| :--- | :--- | :--- |
+| **Windows Installer** | [`ShortcutSetup.exe`](https://github.com/aliisinne/Shortcut/releases/latest/download/ShortcutSetup.exe) | Most users — modern Windows 11 Fluent setup wizard with MIT License agreement, custom install location, Start with Windows toggle, Start Menu / Desktop shortcuts, 4-language setup, and clean uninstaller in **Windows Settings → Installed Apps**. |
+| **Portable Executable** | [`Shortcut-Portable-win-x64.exe`](https://github.com/aliisinne/Shortcut/releases/latest/download/Shortcut-Portable-win-x64.exe) | Running directly without installation. |
+
+Browse all releases on the [Releases page](https://github.com/aliisinne/Shortcut/releases).
 
 ---
 
@@ -42,6 +65,16 @@
       <br /><sub><b>Settings — Plugin Architecture</b></sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/setup-license.png" alt="Shortcut Setup — MIT License Agreement" />
+      <br /><sub><b>Custom Windows 11 Setup — MIT License Agreement</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/setup-options.png" alt="Shortcut Setup — Installation Options" />
+      <br /><sub><b>Custom Windows 11 Setup — Startup &amp; Integration Options</b></sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -49,6 +82,7 @@
 ## Highlights
 
 - **Native Windows 11 Fluent Design** — Built with Segoe UI Variable typography, native DWM Acrylic & Mica backdrops, rounded corners, authentic Windows shell icons, and live System / Light / Dark theming.
+- **Custom Windows 11 Installer & Uninstaller** — Sleek, dedicated Fluent Setup wizard (`ShortcutSetup.exe`) supporting 4 languages, MIT License confirmation, custom install folder, Start with Windows toggle, Desktop & Start Menu shortcuts, and clean uninstallation via Windows Settings.
 - **Universal Instant Search** — Discovers Start Menu shortcuts (`IShellLinkW`), Microsoft Store / UWP apps (`shell:AppsFolder`), and Registry `App Paths`, alongside a lightweight background file & folder indexer with live `FileSystemWatcher` updates.
 - **Smart Fuzzy Matching & Frecency** — Acronym matching (`vsc` → Visual Studio Code, `tm` → Task Manager), Damerau-Levenshtein typo tolerance (`notepda` → Notepad), diacritic normalization, and local SQLite frecency ranking.
 - **Real Windows Quick Commands** — Lock PC, Calculator, Windows/Sound/Display/Network/Bluetooth/Update Settings, Task Manager, Recycle Bin, System Folders, and confirmed power actions (Sleep, Sign Out, Restart, Shut Down, Empty Recycle Bin).
@@ -83,7 +117,7 @@
 
 ## Supported Languages
 
-Switch languages live in **Settings → General → Language**:
+Switch languages live in **Settings → General → Language** (and during Setup):
 
 | Language | Code | Native Label |
 | :--- | :--- | :--- |
@@ -101,9 +135,10 @@ Shortcut.slnx
 ├── src/
 │   ├── Shortcut.Core/            # Models, abstractions, FuzzyMatcher, SearchEngine, PluginManager, built-in plugins
 │   ├── Shortcut.Infrastructure/  # SQLite repositories, JSON settings, Win32/DWM/COM interop, app & file indexers, providers
-│   └── Shortcut.App/             # WPF UI, Windows 11 Fluent Light/Dark themes, 4-language i18n, MVVM ViewModels, Tray icon
+│   ├── Shortcut.App/             # WPF UI, Windows 11 Fluent Light/Dark themes, 4-language i18n, MVVM ViewModels, Tray icon
+│   └── Shortcut.Setup/           # Custom Windows 11 Fluent Installer & Uninstaller (embedded GZip payload, 4 languages)
 ├── tests/
-│   └── Shortcut.Tests/           # 63 xUnit unit & integration tests (search, SQLite, privacy, indexing, i18n parity)
+│   └── Shortcut.Tests/           # 71 xUnit unit & integration tests (search, SQLite, privacy, indexing, i18n & setup parity)
 └── docs/
     ├── assets/logo.png
     └── screenshots/
@@ -139,7 +174,7 @@ Drop the compiled `.dll` into `%LocalAppData%\Shortcut\Plugins` and toggle it an
 
 ---
 
-## Getting Started (Build from Source)
+## Building from Source
 
 ### Prerequisites
 - Windows 10 (1903+) or Windows 11
@@ -150,19 +185,32 @@ Drop the compiled `.dll` into `%LocalAppData%\Shortcut\Plugins` and toggle it an
 git clone https://github.com/aliisinne/Shortcut.git
 cd Shortcut
 
-# Run all automated tests
+# Run all 71 automated tests
 dotnet test Shortcut.slnx -c Release
 
 # Launch Shortcut
 dotnet run --project src/Shortcut.App/Shortcut.App.csproj
 ```
 
-### Publish Standalone Windows x64 Binary
+### Build Portable Binary & Custom Setup Installer
 ```powershell
+# 1. Publish standalone Shortcut.exe
 dotnet publish src/Shortcut.App/Shortcut.App.csproj `
   -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   -o dist/Shortcut-win-x64
+
+# 2. Compress payload and publish standalone ShortcutSetup.exe
+New-Item -ItemType Directory -Force -Path src/Shortcut.Setup/Payload | Out-Null
+$in = [IO.File]::OpenRead("dist/Shortcut-win-x64/Shortcut.exe")
+$out = [IO.File]::Create("src/Shortcut.Setup/Payload/ShortcutPayload.gz")
+$gz = New-Object IO.Compression.GZipStream($out, [IO.Compression.CompressionLevel]::Optimal)
+$in.CopyTo($gz); $gz.Dispose(); $out.Dispose(); $in.Dispose()
+
+dotnet publish src/Shortcut.Setup/Shortcut.Setup.csproj `
+  -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -o dist/release
 ```
 
 ---

@@ -3,6 +3,7 @@
     <Project Path="src/Shortcut.App/Shortcut.App.csproj" />
     <Project Path="src/Shortcut.Core/Shortcut.Core.csproj" />
     <Project Path="src/Shortcut.Infrastructure/Shortcut.Infrastructure.csproj" />
+    <Project Path="src/Shortcut.Setup/Shortcut.Setup.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Shortcut.Tests/Shortcut.Tests.csproj" />
