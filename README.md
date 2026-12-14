@@ -42,6 +42,20 @@ Browse all releases on the [Releases page](https://github.com/aliisinne/Shortcut
 
 ---
 
+## Launch Film
+
+<div align="center">
+  <a href="https://raw.githubusercontent.com/aliisinne/Shortcut/main/docs/media/Shortcut-Launch-Film-1080p30.mp4">
+    <img src="docs/screenshots/launcher-dark.png" alt="Watch Shortcut Launch Film (1080p 30 FPS)" width="780" />
+  </a>
+  <br />
+  <sub>
+    <strong><a href="https://raw.githubusercontent.com/aliisinne/Shortcut/main/docs/media/Shortcut-Launch-Film-1080p30.mp4">Watch / Download the 55-second 1080p Launch Film (.mp4)</a></strong>
+  </sub>
+</div>
+
+---
+
 ## Screenshots
 
 <table>
